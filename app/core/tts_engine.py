@@ -18,7 +18,8 @@ def generate_speech(text: str, voice_settings: dict, filename: str = "output.wav
         voice_id=DEFAULT_VOICE_ID,
         model_id=MODEL_ID,
         text=text,
-        voice_settings=voice_settings
+        voice_settings=voice_settings,
+        
     )
 
     save(audio, output_path)
