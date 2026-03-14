@@ -23,7 +23,7 @@ This architecture is designed to serve as a foundational layer for next-generati
 * ✅ REST API Microservice Architecture
 * ✅ Interactive Web Demo Interface
 * ✅ User-Controlled Emotional Intensity Slider
-* ✅ Eleven Labs Inbuilt SSML Integration
+* ✅ Eleven Labs Inbuilt and  SSML Integration
 ---
 
 ### 🧩 System Architecture
