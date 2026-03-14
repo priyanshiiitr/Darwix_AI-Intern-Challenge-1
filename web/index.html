@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Empathy Engine Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg,#020617,#0f172a);
+            color: white;
+            text-align: center;
+            padding-top: 60px;
+        }
+
+        .card {
+            background: #111827;
+            width: 520px;
+            margin: auto;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0px 10px 30px rgba(0,0,0,0.6);
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            font-size: 16px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 14px 28px;
+            font-size: 18px;
+            background: linear-gradient(90deg,#22c55e,#16a34a);
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.04);
+        }
+
+        audio {
+            margin-top: 25px;
+            width: 100%;
+        }
+
+        #emotionBox {
+            margin-top: 18px;
+            font-size: 20px;
+            color: #38bdf8;
+        }
+
+        #status {
+            margin-top: 10px;
+            color: #facc15;
+            font-size: 14px;
+        }
+
+        #intensityValue {
+            margin-top: 5px;
+            color: #a5f3fc;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🎙️ Empathy Engine</h1>
+    <p>Emotion-Aware AI Voice Synthesis</p>
+
+    <textarea id="textInput" placeholder="Type something emotional..."></textarea>
+
+    <br><br>
+
+    <label>Emotion Intensity</label>
+    <br>
+    <input type="range" id="intensity" min="0.3" max="2" step="0.1" value="1">
+    <div id="intensityValue">1.0</div>
+
+    <button onclick="generateVoice()">Generate Emotional Voice</button>
+
+    <div id="status"></div>
+    <div id="emotionBox"></div>
+
+    <audio id="player" controls></audio>
+
+</div>
+
+<script>
+
+document.getElementById("intensity").oninput = function(){
+    document.getElementById("intensityValue").innerHTML = this.value;
+};
+
+async function generateVoice() {
+
+    const text = document.getElementById("textInput").value;
+    const intensity = document.getElementById("intensity").value;
+
+    if(!text){
+        alert("Please enter text");
+        return;
+    }
+
+    document.getElementById("status").innerHTML =
+        "⚡ Generating empathetic voice...";
+
+    try {
+
+        const res = await fetch("http://127.0.0.1:8000/speak", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                text: text,
+                intensity: Number(intensity)
+            })
+        });
+
+        const data = await res.json();
+
+        document.getElementById("emotionBox").innerHTML =
+            "Detected Emotion: <b>" + data.emotion +
+            "</b> | Confidence: " +
+            Number(data.confidence).toFixed(2);
+
+        document.getElementById("player").src =
+            "http://127.0.0.1:8000/audio?" + new Date().getTime();
+
+        document.getElementById("status").innerHTML =
+            "✅ Voice Generated";
+
+    }
+    catch(err){
+        document.getElementById("status").innerHTML =
+            "❌ Error generating voice";
+        console.log(err);
+    }
+}
+
+</script>
+
+</body>
+</html>
